@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cara Shop — Simple Shopping Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Cara Shop</span>
+      </div>
+      <div class="search-wrap">
+        <input type="search" id="searchInput" placeholder="Search products..." aria-label="Search products" />
+      </div>
+      <button class="cart-btn" id="openCartBtn" type="button">
+        Cart <span class="badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="filters" id="categoryFilters" aria-label="Product categories">
+      <button class="chip active" data-category="All" type="button">All</button>
+      <button class="chip" data-category="Bags" type="button">Bags</button>
+      <button class="chip" data-category="Home" type="button">Home</button>
+      <button class="chip" data-category="Electronics" type="button">Electronics</button>
+      <button class="chip" data-category="Apparel" type="button">Apparel</button>
+    </section>
+
+    <section id="statusBanner" class="status-banner hidden"></section>
+
+    <section class="product-grid" id="productGrid" aria-live="polite"></section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="icon-btn" id="closeCartBtn" type="button" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <form class="checkout-form" id="checkoutForm">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <input type="text" id="customerName" placeholder="Full name" required />
+      <input type="email" id="customerEmail" placeholder="Email address" required />
+      <textarea id="shippingAddress" rows="2" placeholder="Shipping address" required></textarea>
+      <button class="primary-btn" type="submit" id="checkoutBtn">Place Order</button>
+      <p class="form-msg" id="checkoutMsg"></p>
+    </form>
+  </aside>
+
+  <div class="backdrop hidden" id="backdrop"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
